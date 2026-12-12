@@ -279,7 +279,12 @@ function chopIndex(t) { // last chop with chop.t <= t, or -1
 /* ---------- three.js scene ---------- */
 const view = $('#view'), vctx = view.getContext('2d');
 const xc = document.createElement('canvas'), xctx = xc.getContext('2d');
-const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
+const fail = msg => { const f = $('.frame'); f.textContent = ''; const m = document.createElement('p'); m.style.cssText = 'max-width:34ch;text-align:center;color:#ddd;font-size:17px'; m.textContent = msg; f.append(m); throw new Error(msg); };
+if (!window.THREE) fail('The 3D library did not load. Check your connection and reload the page.');
+if (!window.Mp4Muxer) console.warn('mp4-muxer did not load; export will record in real time');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true}); }
+catch (e) { fail('This browser has 3D graphics (WebGL) turned off, so the preview cannot draw. Try Chrome or Edge with hardware acceleration on.'); }
 renderer.setPixelRatio(1);
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.shadowMap.enabled = true;
@@ -626,6 +631,7 @@ async function seekBg(t) {
   await new Promise(res => { const done = () => { bgMedia.removeEventListener('seeked', done); res(); }; bgMedia.addEventListener('seeked', done); bgMedia.currentTime = target; setTimeout(done, 600); });
 }
 async function encodeWebCodecs(W, H) {
+  if (!window.Mp4Muxer) throw new Error('muxer missing');
   const vc = await pickVideo(W, H);
   if (!vc) throw new Error('no video encoder');
   const ac = S.sound ? await pickAudio() : null;
