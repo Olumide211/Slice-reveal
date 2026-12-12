@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Slice reveal</title>
-<meta name="claude:search" content="A browser tool that turns any picture into a short video where a kitchen knife slices a 3D block of pixels on a wooden cutting board, and the picture gets sharper with every cut. A counter shows the cuts and pixels. You upload an image, set the detail, length, caption and backdrop, preview it, and export an MP4 in vertical 9:16 or landscape 16:9. Also called a pixel reveal, guess-the-picture or chop reveal video maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -761,17 +760,8 @@ async function exportVideo(fmt) {
   if (bgKind === 'video') bgMedia.play().catch(() => {});
   draw();
 }
-let dl = null;
-try { if (window.claude && claude.use) claude.use('downloads').then(n => dl = n, () => {}); } catch (e) {}
 async function saveOut() {
   if (!outBlob) return;
-  if (dl) {
-    try { await dl.save({filename: outName, data: outBlob}); $('#status').textContent = 'Saved.'; return; }
-    catch (e) {
-      if (/declin|cancel|abort|denied/i.test(String(e && (e.code || e.name || e.message)))) { $('#status').textContent = 'Save cancelled.'; return; }
-      try { await dl.save({filename: outName, data: new Uint8Array(await outBlob.arrayBuffer())}); $('#status').textContent = 'Saved.'; return; } catch (e2) { console.warn(e2); }
-    }
-  }
   const a = document.createElement('a'); a.href = outURL; a.download = outName; document.body.appendChild(a); a.click(); a.remove();
   $('#status').textContent = 'If no download started, right-click or long-press the video above and save it.';
 }
