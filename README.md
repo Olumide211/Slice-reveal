@@ -1,6 +1,6 @@
 # Slice reveal
 
-A browser tool that turns any picture into a short video: a kitchen knife slices a 3D block of pixels on a cutting board, and the picture sharpens with every cut while a counter shows the cuts and pixels.
+A browser tool that turns any picture into a short video: a kitchen knife slices a wobbly, jelly-like 3D block of pixels on a cutting board, the picture sharpens with every cut, and the camera pushes in for the reveal. A cuts and pixels counter can be turned on.
 
 ## Use it
 1. Drop in a picture (or keep the sample).
